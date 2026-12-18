@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>sim_core</name>
+  <version>0.1.0</version>
+  <description>自研自动驾驶仿真核心库：感知、参考路径、控制、车辆动力学与城市路网场景（不依赖 ROS 运行时）。</description>
+  <maintainer email="mini_av_sim@example.com">mini_av_sim</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

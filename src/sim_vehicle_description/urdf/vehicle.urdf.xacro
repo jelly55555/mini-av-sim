@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+  车辆可视化模型。
+
+  来源：Autoware sample_vehicle_description/urdf/vehicle.xacro
+  （本机路径 src/core/autoware_core/description/autoware_sample_vehicle_description），
+  仅将包名替换为本工程的 sim_vehicle_description，车辆外观和尺寸参数、
+  与 base_link 的坐标约定保持不变。License: Apache-2.0。
+
+  为什么使用它：
+    仿真核心的动力学、OBB 碰撞、停车线都由自研代码实现；3D 车辆外观
+    复用 Autoware 现成资源可以保证 RViz 中车辆模型与真实几何一致。
+-->
+<robot name="sim_vehicle" xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- 先加载车辆参数，再生成base_link 简化外观（展示仓库不分发第三方网格）。 -->
+  <xacro:property
+    name="vehicle_info"
+    value="${xacro.load_yaml('$(find sim_vehicle_description)/config/vehicle_info.param.yaml')}"
+  />
+
+  <link name="base_link">
+    <visual>
+      <!-- 与 Autoware 原始配置一致：base_link 在后轴中心，网格按轴距一半平移。 -->
+      <origin
+        xyz="${vehicle_info['/**']['ros__parameters']['wheel_base']/2.0} 0 0"
+        rpy="0 0 0"
+      />
+      <geometry>
+        <box size="4.8 1.9 1.65"/>
+      </geometry>
+    </visual>
+  </link>
+</robot>

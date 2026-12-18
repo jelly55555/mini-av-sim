@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1220" viewBox="0 0 1500 1220">
+<defs>
+<marker id="main" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1 L9 5 L0 9 Z" fill="#4B657B"/></marker>
+<marker id="feedback" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1 L9 5 L0 9 Z" fill="#287D79"/></marker>
+<marker id="visual" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1 L9 5 L0 9 Z" fill="#7891A6"/></marker>
+</defs>
+<rect width="1500" height="1220" fill="#fff"/>
+<path d="M650 115 V155" fill="none" stroke="#4B657B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#main)"/>
+<path d="M650 355 V407" fill="none" stroke="#4B657B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#main)"/>
+<path d="M1050 255 H1108" fill="none" stroke="#7891A6" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 9" marker-end="url(#visual)"/>
+<path d="M440 477 H335 V596" fill="none" stroke="#4B657B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#main)"/>
+<path d="M860 477 H1125 V596" fill="none" stroke="#4B657B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#main)"/>
+<path d="M230 722 V852" fill="none" stroke="#287D79" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#feedback)"/>
+<path d="M1240 722 V852" fill="none" stroke="#287D79" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#feedback)"/>
+<path d="M520 722 V770 H650 V852" fill="none" stroke="#7891A6" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 9" marker-end="url(#visual)"/>
+<path d="M950 722 V770 H850 V852" fill="none" stroke="#7891A6" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 9" marker-end="url(#visual)"/>
+<path d="M230 944 V990 H560 V1040" fill="none" stroke="#287D79" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#feedback)"/>
+<path d="M1240 944 V990 H940 V1040" fill="none" stroke="#287D79" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#feedback)"/>
+<rect x="290" y="22" width="720" height="93" rx="16" fill="#DDECF7" stroke="#49769B" stroke-width="2.6"/>
+<text x="650.0" y="79.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="31" font-weight="600" fill="#214A73">读取当前车道、跟踪目标与停车约束</text>
+<polygon points="250.0,255 650,155.0 1050.0,255 650,355.0" fill="#FFF5E4" stroke="#C5903E" stroke-width="2.7" stroke-linejoin="round"/>
+<text x="650" y="227.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="600" fill="#765222">速度、剩余距离与冷却距离</text>
+<text x="650" y="265.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#344A5C">均满足变道条件，且</text>
+<text x="650" y="303.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#344A5C">无近距离停车约束？</text>
+<rect x="1108" y="199" width="352" height="112" rx="16" fill="#F3F5F7" stroke="#8798A6" stroke-width="2.6"/>
+<text x="1284.0" y="246.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="600" fill="#3C5568">不启动新变道</text>
+<text x="1284.0" y="285.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#344A5C">保留当前规划</text>
+<polygon points="440.0,477 650,407.0 860.0,477 650,547.0" fill="#FFF5E4" stroke="#C5903E" stroke-width="2.7" stroke-linejoin="round"/>
+<text x="650" y="487.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="600" fill="#765222">当前车道</text>
+<rect x="65" y="596" width="540" height="126" rx="16" fill="#EEF4F9" stroke="#6B879F" stroke-width="2.6"/>
+<text x="335.0" y="650.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="600" fill="#254C6A">检查原车道前后间距</text>
+<text x="335.0" y="689.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#344A5C">判断是否可以返回</text>
+<rect x="850" y="596" width="550" height="126" rx="16" fill="#EEF4F9" stroke="#6B879F" stroke-width="2.6"/>
+<text x="1125.0" y="650.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="31" font-weight="600" fill="#254C6A">检查前方阻塞车或切入车辆</text>
+<text x="1125.0" y="689.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#344A5C">并核对左车道前后间距</text>
+<rect x="72" y="852" width="316" height="92" rx="16" fill="#EAF5F2" stroke="#5D938B" stroke-width="2.6"/>
+<text x="230.0" y="909.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="600" fill="#226A62">向右返回</text>
+<rect x="535" y="852" width="430" height="92" rx="16" fill="#F3F5F7" stroke="#8798A6" stroke-width="2.6"/>
+<text x="750.0" y="889.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="600" fill="#3C5568">不启动新变道</text>
+<text x="750.0" y="928.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#344A5C">保留当前规划</text>
+<rect x="1082" y="852" width="316" height="92" rx="16" fill="#EAF5F2" stroke="#5D938B" stroke-width="2.6"/>
+<text x="1240.0" y="909.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="600" fill="#226A62">向左变道</text>
+<rect x="345" y="1040" width="810" height="145" rx="16" fill="#EAF5F2" stroke="#5D938B" stroke-width="2.6"/>
+<text x="750.0" y="1104.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="600" fill="#226A62">在 33 m 内平滑调整横向位置</text>
+<text x="750.0" y="1143.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#344A5C">完成后更新车道，行驶 28 m 后再评估</text>
+<text x="678" y="392" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="600" fill="#4B657B">是</text>
+<text x="1080" y="235" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="600" fill="#7891A6">否</text>
+<text x="352" y="454" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#4B657B">左车道</text>
+<text x="1070" y="454" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#4B657B">右车道</text>
+<text x="250" y="792" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="600" fill="#287D79">允许</text>
+<text x="1260" y="792" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="600" fill="#287D79">允许</text>
+<text x="550" y="758" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="600" fill="#7891A6">否</text>
+<text x="935" y="758" text-anchor="end" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="600" fill="#7891A6">否</text>
+</svg>

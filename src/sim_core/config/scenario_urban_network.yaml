@@ -1,0 +1,207 @@
+# 双向四车道城市路网演示场景。
+#
+# 主走廊从 x=0 到 x=570m 全段双向：东向两条车道（east_right/east_left），
+# 西向两条车道（west_inner/west_outer）。自车在 east_right 上行驶，
+# east_left 是它可用的动态变道目标车道；两向西向车道有对向交通。
+#
+# 沿途保留：
+#   1) 信号灯路口（x=170m）和无信号停车让行路口（x=270m）；
+#   2) 两条人行横道（x=215m、x=300m）；
+#   3) 静态故障车（east_left，自车 A* 走 east_right）以及若干停靠车辆；
+#   4) 会在行驶中变道的同向车辆；自车通过目标级感知检测它们并动态变道。
+name: urban_network_twoway_lane_change
+description: >-
+  全段双向四车道路网：信号灯、无信号让行、横道行人、静态故障车、
+  会变道的同向车辆、对向车和自车感知触发的动态变道。
+
+layout:
+  # 四条相邻车道无空隙：2 条东向 + 2 条西向，总宽 16m。
+  lane_width: 4.0
+  corridor:
+    start_x: 0.0
+    goal_x: 570.0
+    east_speed_limit: 8.0
+    west_speed_limit: 12.0
+    lane_gap: 0.0
+  cross_street:
+    half_length: 40.0
+    speed_limit: 6.0
+
+ego:
+  start_lane: east_right
+  goal_lane: east_right
+  initial_velocity: 0.0
+  # 自车可在 east_right / east_left 两个东向车道间动态变道。
+  lane_change_lane: east_left
+  lane_change_length: 33.0
+  lane_change_lookahead: 36.0
+  lane_change_clearance_behind: 8.0
+  lane_change_clearance_ahead: 32.0
+  lane_change_cooldown: 28.0
+
+intersections:
+  - id: signalized_1
+    x: 170.0
+    kind: signalized
+    phase_offset: 0.0
+    phases:
+      - {ew: green, ns: red, duration: 12.0}
+      - {ew: yellow, ns: red, duration: 3.0}
+      - {ew: red, ns: green, duration: 22.0}
+      - {ew: red, ns: yellow, duration: 3.0}
+  - id: unsignalized_1
+    x: 270.0
+    kind: unsignalized
+    conflict_radius: 22.0
+    stop_duration: 1.0
+
+crosswalks:
+  - id: midblock_1
+    x: 215.0
+    half_length: 1.5
+    yield_gap: 0.8
+    start_y: 10.0
+    end_y: -10.0
+    speed: 1.2
+    trigger_distance: 40.0
+    length: 0.6
+    width: 0.6
+  - id: midblock_2
+    x: 300.0
+    half_length: 1.5
+    yield_gap: 0.8
+    start_y: 10.0
+    end_y: -10.0
+    speed: 1.2
+    trigger_distance: 35.0
+    length: 0.6
+    width: 0.6
+
+static_vehicles:
+  # 自车 A* 不使用被静态车辆占用的 east_left，选择 clear 的 east_right。
+  - id: stalled_east_left_car
+    lane_id: east_left
+    s: 45.0
+    length: 4.6
+    width: 1.9
+  # 西向最外侧的静止障碍车。
+  - id: parked_west_car_1
+    lane_id: west_outer
+    s: 60.0
+    length: 4.6
+    width: 1.9
+  - id: parked_west_car_2
+    lane_id: west_outer
+    s: 150.0
+    length: 4.6
+    width: 1.9
+
+cross_vehicles:
+  - id: signal_cross_car
+    intersection_id: signalized_1
+    direction: north
+    start_s: 5.0
+    speed: 5.0
+    mode: signal
+    length: 4.4
+    width: 1.8
+  - id: unsignalized_cross_car
+    intersection_id: unsignalized_1
+    direction: north
+    start_s: 5.0
+    speed: 5.0
+    mode: triggered
+    trigger_distance: 35.0
+    length: 4.4
+    width: 1.8
+
+# 同向道路车辆：
+#   - two_way_fast_car   从自车后方起步，稍后变道到 east_left 并超过自车；
+#   - two_way_slow_car   在 east_left 行驶，随后变道进入 east_right，
+#                        自车据此从 east_right 变到 east_left，之后再返回；
+#   - 对向车辆沿 west_inner 从终点向起点行驶。
+road_vehicles:
+  - id: two_way_fast_car
+    lane_id: east_right
+    start_s: 0.0
+    speed: 14.0
+    trigger: ego_progress
+    trigger_progress_s: 20.0
+    lane_change_to: east_left
+    lane_change_start_s: 120.0
+    lane_change_length_s: 36.0
+    length: 4.6
+    width: 1.9
+  - id: two_way_slow_car
+    lane_id: east_left
+    start_s: 380.0
+    speed: 4.0
+    trigger: ego_progress
+    trigger_progress_s: 300.0
+    lane_change_to: east_right
+    lane_change_start_s: 410.0
+    lane_change_length_s: 36.0
+    length: 4.6
+    width: 1.9
+  - id: two_way_oncoming_car
+    lane_id: west_inner
+    start_s: 0.0
+    speed: 10.0
+    trigger: ego_progress
+    trigger_progress_s: 180.0
+    length: 4.6
+    width: 1.9
+  - id: two_way_oncoming_car_2
+    lane_id: west_inner
+    start_s: 0.0
+    speed: 10.0
+    trigger: ego_progress
+    trigger_progress_s: 380.0
+    length: 4.6
+    width: 1.9
+
+planning:
+  cruise_speed: 8.0
+  max_lateral_accel: 1.5
+  plan_decel: 1.5
+  path_step: 0.25
+  horizon: 55.0
+  # 行人从 +10m 横穿整条双向路；相对自车基准车道中心，进入/退出阈值
+  # 分别取 7.5/8.0m：进入阈值要小于退出阈值，形成迟滞并保持到行人离开
+  # 东向车道。
+  yield_enter_lateral: 7.5
+  yield_exit_lateral: 8.0
+
+controller:
+  lookahead_time: 0.8
+  lookahead_min: 2.5
+  lookahead_max: 10.0
+  speed_preview_time: 0.6
+  speed_preview_min: 0.3
+  speed_gain: 1.0
+  stop_hold_accel: -1.0
+
+sensor:
+  max_range: 80.0
+  horizontal_fov_deg: 360.0
+  position_sigma: 0.05
+  yaw_sigma: 0.03
+  velocity_sigma: 0.12
+  detection_probability: 0.98
+  tracker_alpha: 0.65
+  tracker_beta: 0.06
+  track_timeout: 0.8
+  seed: 42
+
+simulation:
+  dt: 0.02
+  perception_period: 0.05
+  planning_period: 0.1
+  log_period: 0.1
+  max_time: 200.0
+  goal_hold_time: 1.0
+  max_accel: 2.0
+  max_brake: 4.0
+  max_steer_rate: 1.5
+  goal_position_tolerance: 0.6
+  goal_speed_tolerance: 0.12

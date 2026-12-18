@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="720" viewBox="0 0 1500 720">
+<defs>
+<marker id="main" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1 L9 5 L0 9 Z" fill="#4B657B"/></marker>
+<marker id="feedback" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1 L9 5 L0 9 Z" fill="#287D79"/></marker>
+<marker id="visual" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1 L9 5 L0 9 Z" fill="#7891A6"/></marker>
+</defs>
+<rect width="1500" height="720" fill="#fff"/>
+<path d="M585 113 H910" fill="none" stroke="#4B657B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#main)"/>
+<path d="M910 175 H585" fill="none" stroke="#287D79" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#feedback)"/>
+<path d="M330 500 V350 H1050 V210" fill="none" stroke="#287D79" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#feedback)"/>
+<path d="M1240 210 V500" fill="none" stroke="#4B657B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#main)"/>
+<path d="M910 572 H585" fill="none" stroke="#4B657B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#main)"/>
+<rect x="75" y="65" width="510" height="145" rx="16" fill="#EAF5F2" stroke="#5D938B" stroke-width="2.6"/>
+<text x="330.0" y="129.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="35" font-weight="600" fill="#226A62">AWSIM 三维仿真</text>
+<text x="330.0" y="168.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="400" fill="#344A5C">定位真值与车辆动力学</text>
+<rect x="910" y="65" width="515" height="145" rx="16" fill="#DDECF7" stroke="#49769B" stroke-width="2.6"/>
+<text x="1167.5" y="129.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="35" font-weight="600" fill="#214A73">桥接节点</text>
+<text x="1167.5" y="168.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="400" fill="#344A5C">转换里程计与车辆指令</text>
+<rect x="75" y="500" width="510" height="145" rx="16" fill="#EEF4F9" stroke="#6B879F" stroke-width="2.6"/>
+<text x="330.0" y="564.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="35" font-weight="600" fill="#254C6A">控制节点（50 Hz）</text>
+<text x="330.0" y="603.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="400" fill="#344A5C">前视跟踪与速度控制</text>
+<rect x="910" y="500" width="515" height="145" rx="16" fill="#EEF4F9" stroke="#6B879F" stroke-width="2.6"/>
+<text x="1167.5" y="564.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="35" font-weight="600" fill="#254C6A">规划节点（10 Hz）</text>
+<text x="1167.5" y="603.0" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="400" fill="#344A5C">路线、停车约束与局部轨迹</text>
+<text x="747" y="92" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#4B657B">定位真值</text>
+<text x="747" y="161" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#287D79">踏板与转向</text>
+<text x="660" y="331" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#287D79">/sim/control</text>
+<text x="1262" y="359" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#4B657B">/sim/odom</text>
+<text x="748" y="550" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#4B657B">/planning/trajectory</text>
+</svg>

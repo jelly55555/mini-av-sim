@@ -1,0 +1,71 @@
+mini_av_sim / urban network closed-loop run
+phase                  : GOAL_REACHED
+success                : True
+simulation time        : 131.20 s
+route                  : ['east_right']
+blocked lanes          : ['east_left', 'west_outer']
+route length           : 570.00 m
+A* expansions          : 1
+goal position error    : 0.012 m
+collision              : False
+red-light violation    : False
+crosswalk violation    : False
+signal stopped time    : 13.50 s
+unsignalized stop time : 4.30 s
+pedestrian stop time   : 9.70 s
+min vehicle clearance  : 2.100 m
+min pedestrian clear.  : 2.062 m
+uses bypass route      : False
+behavior durations     : {'DRIVE': 58.7, 'GOAL_REACHED': 1.1, 'STOP_GOAL': 4.0, 'STOP_SIGNAL': 24.5, 'YIELD_PEDESTRIAN': 25.8, 'YIELD_UNSIGNALIZED': 17.1}
+
+events:
+  t=  0.00s  route_selected                   自研 A* 路线：['east_right']；阻塞车道：['east_left', 'west_outer']
+  t=  4.60s  road_vehicle_triggered           two_way_fast_car: 自车接近双向路段，车辆开始行驶
+  t= 11.98s  signal_phase_change              signalized_1: ew=green->yellow, ns=red->red
+  t= 14.98s  signal_phase_change              signalized_1: ew=yellow->red, ns=red->green
+  t= 15.48s  signal_stop_start                进入信号灯停车：信号灯 red，停止线 s=161.7m
+  t= 21.58s  road_vehicle_lane_change_start   two_way_fast_car: 开始从 east_right 变道到 east_left
+  t= 26.08s  road_vehicle_lane_change_end     two_way_fast_car: 完成变道到 east_left
+  t= 27.12s  vehicle_overtakes_ego            two_way_fast_car: 同向车辆超过自车
+  t= 27.80s  road_vehicle_signal_stop         two_way_fast_car: 红灯/黄灯前停车等待
+  t= 36.98s  signal_phase_change              signalized_1: ew=red->red, ns=green->yellow
+  t= 39.98s  signal_phase_change              signalized_1: ew=red->green, ns=yellow->red
+  t= 39.98s  road_vehicle_signal_go           two_way_fast_car: 信号放行，继续行驶
+  t= 39.98s  signal_stop_end                  退出信号灯停车
+  t= 43.70s  pedestrian_triggered             pedestrian_midblock_1: 自车接近 midblock_1，行人开始过街
+  t= 44.18s  pedestrian_yield_start           进入行人让行：人行横道 midblock_1 有行人，停止线 s=208.9m
+  t= 44.40s  road_vehicle_triggered           two_way_oncoming_car: 自车接近双向路段，车辆开始行驶
+  t= 48.68s  road_vehicle_pedestrian_stop     two_way_fast_car: 横道行人前停车让行
+  t= 51.98s  signal_phase_change              signalized_1: ew=green->yellow, ns=red->red
+  t= 54.98s  signal_phase_change              signalized_1: ew=yellow->red, ns=red->green
+  t= 57.08s  unsignalized_yield_start         进入无信号路口让行：完成无信号路口停车让行
+  t= 57.08s  pedestrian_yield_end             退出行人让行
+  t= 59.04s  road_vehicle_pedestrian_go       two_way_fast_car: 行人通过，继续行驶
+  t= 60.36s  pedestrian_finished_crossing     pedestrian_midblock_1: 已到达横道对侧
+  t= 61.40s  cross_vehicle_triggered          unsignalized_cross_car: 自车接近无信号路口，横向车辆启动
+  t= 74.08s  unsignalized_yield_end           退出无信号路口让行
+  t= 74.68s  unsignalized_yield_start         进入无信号路口让行：横向车辆仍在冲突区
+  t= 74.78s  unsignalized_yield_end           退出无信号路口让行
+  t= 76.00s  pedestrian_triggered             pedestrian_midblock_2: 自车接近 midblock_2，行人开始过街
+  t= 76.48s  pedestrian_yield_start           进入行人让行：人行横道 midblock_2 有行人，停止线 s=293.9m
+  t= 76.98s  signal_phase_change              signalized_1: ew=red->red, ns=green->yellow
+  t= 79.98s  signal_phase_change              signalized_1: ew=red->green, ns=yellow->red
+  t= 89.38s  pedestrian_yield_end             退出行人让行
+  t= 91.90s  road_vehicle_triggered           two_way_slow_car: 自车接近双向路段，车辆开始行驶
+  t= 91.98s  signal_phase_change              signalized_1: ew=green->yellow, ns=red->red
+  t= 92.66s  pedestrian_finished_crossing     pedestrian_midblock_2: 已到达横道对侧
+  t= 94.98s  signal_phase_change              signalized_1: ew=yellow->red, ns=red->green
+  t=100.38s  road_vehicle_lane_change_start   two_way_slow_car: 开始从 east_left 变道到 east_right
+  t=102.30s  road_vehicle_triggered           two_way_oncoming_car_2: 自车接近双向路段，车辆开始行驶
+  t=102.68s  lane_change_start                目标级感知检测到本车道前方 two_way_slow_car，向左变道
+  t=103.88s  road_vehicle_exited              two_way_oncoming_car: 到达道路终点后驶出场景
+  t=105.96s  road_vehicle_exited              two_way_fast_car: 到达道路终点后驶出场景
+  t=106.98s  lane_change_end                  自车完成变道
+  t=109.38s  road_vehicle_lane_change_end     two_way_slow_car: 完成变道到 east_right
+  t=111.70s  ego_overtakes_vehicle            two_way_slow_car: 自车超过同向车辆
+  t=113.78s  lane_change_start                目标车道已清空，向右返回原车道
+  t=116.98s  signal_phase_change              signalized_1: ew=red->red, ns=green->yellow
+  t=118.08s  lane_change_end                  自车完成变道
+  t=119.98s  signal_phase_change              signalized_1: ew=red->green, ns=yellow->red
+  t=130.18s  goal_reached                     规划器判定自车已在目标点停稳
+  t=131.20s  goal_hold_complete               在目标点保持停稳，任务完成

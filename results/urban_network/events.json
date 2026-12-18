@@ -1,0 +1,252 @@
+[
+  {
+    "t": 0.0,
+    "type": "route_selected",
+    "message": "自研 A* 路线：['east_right']；阻塞车道：['east_left', 'west_outer']"
+  },
+  {
+    "t": 4.6,
+    "type": "road_vehicle_triggered",
+    "message": "two_way_fast_car: 自车接近双向路段，车辆开始行驶"
+  },
+  {
+    "t": 11.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=green->yellow, ns=red->red"
+  },
+  {
+    "t": 14.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=yellow->red, ns=red->green"
+  },
+  {
+    "t": 15.48,
+    "type": "signal_stop_start",
+    "message": "进入信号灯停车：信号灯 red，停止线 s=161.7m"
+  },
+  {
+    "t": 21.58,
+    "type": "road_vehicle_lane_change_start",
+    "message": "two_way_fast_car: 开始从 east_right 变道到 east_left"
+  },
+  {
+    "t": 26.08,
+    "type": "road_vehicle_lane_change_end",
+    "message": "two_way_fast_car: 完成变道到 east_left"
+  },
+  {
+    "t": 27.12,
+    "type": "vehicle_overtakes_ego",
+    "message": "two_way_fast_car: 同向车辆超过自车"
+  },
+  {
+    "t": 27.8,
+    "type": "road_vehicle_signal_stop",
+    "message": "two_way_fast_car: 红灯/黄灯前停车等待"
+  },
+  {
+    "t": 36.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=red->red, ns=green->yellow"
+  },
+  {
+    "t": 39.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=red->green, ns=yellow->red"
+  },
+  {
+    "t": 39.98,
+    "type": "road_vehicle_signal_go",
+    "message": "two_way_fast_car: 信号放行，继续行驶"
+  },
+  {
+    "t": 39.98,
+    "type": "signal_stop_end",
+    "message": "退出信号灯停车"
+  },
+  {
+    "t": 43.7,
+    "type": "pedestrian_triggered",
+    "message": "pedestrian_midblock_1: 自车接近 midblock_1，行人开始过街"
+  },
+  {
+    "t": 44.18,
+    "type": "pedestrian_yield_start",
+    "message": "进入行人让行：人行横道 midblock_1 有行人，停止线 s=208.9m"
+  },
+  {
+    "t": 44.4,
+    "type": "road_vehicle_triggered",
+    "message": "two_way_oncoming_car: 自车接近双向路段，车辆开始行驶"
+  },
+  {
+    "t": 48.68,
+    "type": "road_vehicle_pedestrian_stop",
+    "message": "two_way_fast_car: 横道行人前停车让行"
+  },
+  {
+    "t": 51.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=green->yellow, ns=red->red"
+  },
+  {
+    "t": 54.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=yellow->red, ns=red->green"
+  },
+  {
+    "t": 57.08,
+    "type": "unsignalized_yield_start",
+    "message": "进入无信号路口让行：完成无信号路口停车让行"
+  },
+  {
+    "t": 57.08,
+    "type": "pedestrian_yield_end",
+    "message": "退出行人让行"
+  },
+  {
+    "t": 59.04,
+    "type": "road_vehicle_pedestrian_go",
+    "message": "two_way_fast_car: 行人通过，继续行驶"
+  },
+  {
+    "t": 60.36,
+    "type": "pedestrian_finished_crossing",
+    "message": "pedestrian_midblock_1: 已到达横道对侧"
+  },
+  {
+    "t": 61.4,
+    "type": "cross_vehicle_triggered",
+    "message": "unsignalized_cross_car: 自车接近无信号路口，横向车辆启动"
+  },
+  {
+    "t": 74.08,
+    "type": "unsignalized_yield_end",
+    "message": "退出无信号路口让行"
+  },
+  {
+    "t": 74.68,
+    "type": "unsignalized_yield_start",
+    "message": "进入无信号路口让行：横向车辆仍在冲突区"
+  },
+  {
+    "t": 74.78,
+    "type": "unsignalized_yield_end",
+    "message": "退出无信号路口让行"
+  },
+  {
+    "t": 76.0,
+    "type": "pedestrian_triggered",
+    "message": "pedestrian_midblock_2: 自车接近 midblock_2，行人开始过街"
+  },
+  {
+    "t": 76.48,
+    "type": "pedestrian_yield_start",
+    "message": "进入行人让行：人行横道 midblock_2 有行人，停止线 s=293.9m"
+  },
+  {
+    "t": 76.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=red->red, ns=green->yellow"
+  },
+  {
+    "t": 79.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=red->green, ns=yellow->red"
+  },
+  {
+    "t": 89.38,
+    "type": "pedestrian_yield_end",
+    "message": "退出行人让行"
+  },
+  {
+    "t": 91.9,
+    "type": "road_vehicle_triggered",
+    "message": "two_way_slow_car: 自车接近双向路段，车辆开始行驶"
+  },
+  {
+    "t": 91.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=green->yellow, ns=red->red"
+  },
+  {
+    "t": 92.66,
+    "type": "pedestrian_finished_crossing",
+    "message": "pedestrian_midblock_2: 已到达横道对侧"
+  },
+  {
+    "t": 94.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=yellow->red, ns=red->green"
+  },
+  {
+    "t": 100.38,
+    "type": "road_vehicle_lane_change_start",
+    "message": "two_way_slow_car: 开始从 east_left 变道到 east_right"
+  },
+  {
+    "t": 102.3,
+    "type": "road_vehicle_triggered",
+    "message": "two_way_oncoming_car_2: 自车接近双向路段，车辆开始行驶"
+  },
+  {
+    "t": 102.68,
+    "type": "lane_change_start",
+    "message": "目标级感知检测到本车道前方 two_way_slow_car，向左变道"
+  },
+  {
+    "t": 103.88,
+    "type": "road_vehicle_exited",
+    "message": "two_way_oncoming_car: 到达道路终点后驶出场景"
+  },
+  {
+    "t": 105.96,
+    "type": "road_vehicle_exited",
+    "message": "two_way_fast_car: 到达道路终点后驶出场景"
+  },
+  {
+    "t": 106.98,
+    "type": "lane_change_end",
+    "message": "自车完成变道"
+  },
+  {
+    "t": 109.38,
+    "type": "road_vehicle_lane_change_end",
+    "message": "two_way_slow_car: 完成变道到 east_right"
+  },
+  {
+    "t": 111.7,
+    "type": "ego_overtakes_vehicle",
+    "message": "two_way_slow_car: 自车超过同向车辆"
+  },
+  {
+    "t": 113.78,
+    "type": "lane_change_start",
+    "message": "目标车道已清空，向右返回原车道"
+  },
+  {
+    "t": 116.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=red->red, ns=green->yellow"
+  },
+  {
+    "t": 118.08,
+    "type": "lane_change_end",
+    "message": "自车完成变道"
+  },
+  {
+    "t": 119.98,
+    "type": "signal_phase_change",
+    "message": "signalized_1: ew=red->green, ns=yellow->red"
+  },
+  {
+    "t": 130.18,
+    "type": "goal_reached",
+    "message": "规划器判定自车已在目标点停稳"
+  },
+  {
+    "t": 131.2,
+    "type": "goal_hold_complete",
+    "message": "在目标点保持停稳，任务完成"
+  }
+]

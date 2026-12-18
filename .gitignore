@@ -1,0 +1,15 @@
+build/
+install/
+log/
+.ros/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/_preview_*.png
+*.log
+*.env
+.env
+results/urban_network/replay.json
+results/urban_network/demo.mp4
+results/urban_network/demo.gif

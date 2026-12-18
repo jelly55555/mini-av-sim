@@ -1,0 +1,236 @@
+# 自建 AWSIM 链路配置。
+#
+# 这条链路用“自研 Lanelet2 路线规划 + 自研车道跟随 + 自研控制 + 自建 AWSIM
+# I/O 桥”，只把 AWSIM 当作 3D 世界/车辆动力学/定位真值来源。它不启动官方
+# autoware_launch / planning / control / perception / vehicle interface。
+#
+# 注意：本机 nishishinjuku 地图没有 map_projector_info.yaml，Autoware 的回退
+# 行为是用 lanelet2 MGRS 坐标；这里显式使用 [0,0,0] 原点，与 AWSIM 场景的
+# 地图坐标保持一致。若换地图，请改成该地图对应的投影参数。
+map:
+  lanelet2_map: ~/autoware_map/nishishinjuku_autoware_map/lanelet2_map.osm
+  mgrs_origin: [0.0, 0.0, 0.0]
+
+route:
+  start_lanelet: 256          # 与 awsim_config.json 的默认自车位置所在 lanelet 对齐
+  goal_lanelet: 3001077       # 延长到 lanelet 227 之后的同一走廊
+  goal_progress: 60.0         # 目标 lanelet 内进度；无信号冲突点在前进约 458m 处
+  # 保留 lanelet 256 起点；在路口前换到相邻左车道 255，再自研 A* 到 227。
+  initial_lane_change_to: 255
+  initial_lane_change_start_s: 12.0
+  initial_lane_change_length_s: 10.0
+
+lane_follow:
+  cruise_speed: 13.9          # 约 50km/h；地图限速仍逐 lanelet 生效
+  max_lateral_accel: 1.5      # 弯道限速：sqrt(a_lat/|kappa|)
+  plan_decel: 1.5             # 规划用减速度（50km/h 停车距离约 64m）
+  horizon: 30.0               # 前视轨迹长度
+  path_step: 0.25             # ReferencePath 采样间隔
+  smoothing_window: 5         # 路径平滑窗口（奇数）
+  smoothing_passes: 4         # 抑制 lanelet 接缝/急弯中心的曲率尖峰
+  min_speed: 1.2
+  goal_position_tolerance: 0.6
+  goal_speed_tolerance: 0.12
+
+# 自研交通信号相位（不接 AWSIM/官方感知）：
+# 路线 lanelet 上带 AutowareTrafficLight 的停止线会按以下周期显示并执行；
+# 相位从仿真时间 0 开始循环。
+traffic_signals:
+  enabled: true
+  phases:
+    - {color: green, duration: 8.0}
+    - {color: yellow, duration: 2.0}
+    - {color: red, duration: 20.0}
+  # phase_offset=10s 让仿真启动时处于红灯（红相位 20s），用于演示停车与横向交通。
+  phase_offset: 10.0
+  approach_distance: 80.0
+  stop_margin: 0.5
+  yellow_stop_margin: 1.5
+
+# 目标级感知仿真：输入仍来自脚本 actor 的世界状态，但会经过视场/距离、
+# 检测概率、高斯噪声和 alpha-beta 跟踪后再交给规划器。这里不是相机
+# 或激光雷达感知，不会使用 AWSIM 传感器图像/点云。
+sensor:
+  max_range: 80.0
+  horizontal_fov_deg: 360.0
+  position_sigma: 0.20
+  yaw_sigma: 0.05
+  velocity_sigma: 0.35
+  detection_probability: 0.98
+  tracker_alpha: 0.65
+  tracker_beta: 0.06
+  track_timeout: 0.8
+  seed: 42
+
+# 自研场景参与者：默认通过视觉桥同步到 3D 场景（DummyObject 仅回退）；
+# 规划器现在使用目标级感知仿真的跟踪结果做让行判断；感知输入来自
+# 自研 actor 的世界状态，仍然不接 AWSIM 相机/激光雷达。
+#   - signal_cross_car_*    红灯期间从 lanelet 463 横穿第一个路口
+#   - signal_crosswalk_ped  红灯期间从横道 lanelet 593 横穿
+#   - midblock_crosswalk_ped 中段从横道 lanelet 595 横穿，规划器让行
+#   - early_adjacent_car    前半程相邻车道 280→283→382 上的同向车辆
+#   - adjacent_lane_car_*   相邻车道 226/227 上同向行驶的日常车辆，沿路继续
+#   - lead_vehicle          后半程在 lanelet 3001047 前方慢行，自车右侧变道超越
+actors:
+  - id: signal_cross_car_1
+    kind: vehicle
+    lanelet_id: 463
+    path_lanelets: [463, 245, 248]
+    direction: forward
+    speed: 5.0
+    trigger: signal_red
+    trigger_delay_s: 0.5
+    trigger_max_progress_s: 30.0
+    # 过路口后继续驶离；只把穿越冲突区的时间计入红灯触发判据。
+    signal_red_clear_s: 11.5
+    length: 4.6
+    width: 1.9
+    height: 1.5
+  - id: signal_cross_car_2
+    kind: vehicle
+    lanelet_id: 463
+    path_lanelets: [463, 245, 248]
+    direction: forward
+    speed: 5.0
+    trigger: signal_red
+    trigger_delay_s: 2.0
+    trigger_max_progress_s: 30.0
+    signal_red_clear_s: 11.5
+    length: 4.6
+    width: 1.9
+    height: 1.5
+  - id: signal_crosswalk_ped
+    kind: pedestrian
+    lanelet_id: 593
+    direction: forward
+    speed: 1.2
+    trigger: signal_red
+    trigger_delay_s: 1.0
+    trigger_max_progress_s: 30.0
+    length: 0.6
+    width: 0.6
+    height: 2.0
+    # 行人让行停止线从 2.5m 加大到 8m：车头也留出更大的视觉/物理余量。
+    stop_offset_s: 8.0
+    yield_behavior: YIELD_PEDESTRIAN
+  - id: midblock_crosswalk_ped
+    kind: pedestrian
+    lanelet_id: 595
+    direction: forward
+    speed: 1.5
+    trigger: ego_progress
+    trigger_progress_s: 30.0
+    trigger_delay_s: 0.0
+    trigger_max_progress_s: 55.0
+    length: 0.6
+    width: 0.6
+    height: 2.0
+    stop_offset_s: 8.0
+    yield_behavior: YIELD_PEDESTRIAN
+  - id: early_adjacent_car
+    kind: vehicle
+    lanelet_id: 280
+    path_lanelets: [280, 283, 382]
+    direction: forward
+    speed: 11.0
+    trigger: ego_progress
+    trigger_progress_s: 80.0
+    trigger_delay_s: 0.0
+    trigger_max_progress_s: 140.0
+    length: 4.6
+    width: 1.9
+    height: 1.5
+  - id: adjacent_lane_car_1
+    kind: vehicle
+    lanelet_id: 226
+    path_lanelets: [226, 229, 360, 108]
+    direction: forward
+    speed: 13.0
+    trigger: ego_progress
+    trigger_progress_s: 225.0
+    trigger_delay_s: 0.0
+    trigger_max_progress_s: 260.0
+    length: 4.6
+    width: 1.9
+    height: 1.5
+  - id: adjacent_lane_car_2
+    kind: vehicle
+    lanelet_id: 227
+    path_lanelets: [227, 230, 361, 109]
+    direction: forward
+    speed: 10.5
+    trigger: ego_progress
+    trigger_progress_s: 230.0
+    trigger_delay_s: 0.0
+    trigger_max_progress_s: 265.0
+    length: 4.6
+    width: 1.9
+    height: 1.5
+  - id: lead_vehicle
+    kind: vehicle
+    lanelet_id: 136
+    path_lanelets: [136, 3001047]
+    direction: forward
+    speed: 4.0
+    trigger: ego_progress
+    trigger_progress_s: 372.0
+    trigger_delay_s: 0.0
+    trigger_max_progress_s: 460.0
+    length: 4.6
+    width: 1.9
+    height: 1.5
+
+# 后半程超车：lead_vehicle 在自车道前方慢行；路线后半段临时借右侧相邻
+# lanelet（自动选择 137/3001052/3001082），超过后再返回原车道。
+overtake:
+  enabled: true
+  lead_actor_id: lead_vehicle
+  out_start_s: 420.0
+  out_end_s: 455.0
+  return_start_s: 530.0
+  return_end_s: 560.0
+
+# 自研 Unity 侧视觉桥接：
+#   - 自研节点把同一份信号相位 + actor 位姿写到 results 下的 JSON；
+#   - AWSIM 内的 AwsimChainBridge.dll 读取它，直接设置 3D 交通灯灯色并
+#     创建/更新/销毁车辆行人，从而和 RViz 使用同一份状态。
+#   - 启用桥接时必须关闭旧的 DummyObject 注入，否则 3D 场景会有重复 actor。
+visual_bridge:
+  enabled: true
+  publish_dummy_objects: false
+  # 独立 actor 可视化节点的 wall timer 采样周期（wall 秒）。10Hz 规划
+  # 保持原样；位姿时刻仍取最新 /clock，但不再被 sim-time timer 调度限制。
+  actor_update_period_s: 0.01
+
+controller:
+  lookahead_time: 1.0
+  lookahead_min: 2.0
+  lookahead_max: 15.0
+  speed_preview_time: 0.8
+  speed_preview_min: 0.5
+  speed_gain: 0.6
+  stop_hold_accel: -1.0
+
+simulation:
+  dt: 0.02
+  planning_period: 0.1
+  max_accel: 1.5
+  max_brake: 2.0
+  max_steer_rate: 1.5
+  goal_position_tolerance: 0.6
+  goal_speed_tolerance: 0.12
+
+awsim:
+  localization_topic: /awsim/ground_truth/localization/kinematic_state
+  internal_odom_topic: /sim/odom
+  internal_control_topic: /sim/control
+  actuation_topic: /control/command/actuation_cmd
+  control_cmd_topic: /control/command/control_cmd
+  gear_topic: /control/command/gear_cmd
+  emergency_topic: /control/command/emergency_cmd
+  command_timeout: 0.25       # s；超过则桥接层主动制动
+  accel_gain: 1.4             # 1.0 accel_cmd 约对应多少 m/s^2（先验估计，后续在线整定）
+  max_accel_pedal: 0.85
+  brake_gain: 2.0             # 1.0 brake_cmd 约对应多少 m/s^2
+  max_brake_pedal: 0.85
+  max_steering: 0.70          # rad，发送到 AWSIM 的前轮转角限幅
