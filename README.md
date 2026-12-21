@@ -10,7 +10,24 @@ My portfolio project showcases work from a collaborative university course proje
 
 ## 我的工作 / My contributions
 
-我与组员共同完成需求分析、系统设计、Ubuntu/ROS 2 环境搭建、两个 Demo 开发与调试、实验验证、数据分析及技术报告。以下保留实际项目成果和可核验记录。
+项目为 **3 人协作完成的大学课程项目**，我的主要职责是 **无人车路径规划与仿真**。
+
+- 围绕二维城市路网路径规划开展方案实现、场景仿真及结果验证，结合 A* 全局规划和 Pure Pursuit 轨迹跟踪理解规划-控制流程。
+- 参与 ROS 2 / AWSIM 三维闭环仿真联调、路径规划相关场景验证和实验数据分析。
+- 与两位组员共同完成系统设计、环境搭建、两个 Demo 开发调试及技术报告。下方指标为团队实验成果，而非个人独立完成的全部工作。
+
+**My role:** Path planning and autonomous-vehicle simulation in a three-person university team. The project results below are collaborative outcomes.
+
+## Highlights / 项目概览
+
+| 实验成果 | 团队实测记录 |
+| --- | --- |
+| 二维仿真回归测试 | 10 项通过 |
+| 二维仿真终点位置误差 | 0.012 m |
+| 三维闭环参考路线 | 571.26 m |
+| 三维同步检查 | 3 组交通信号、8 个交通参与者 |
+
+环境：Ubuntu / ROS 2 Humble / Python / AWSIM Labs / RViz / Lanelet2。
 
 ## Demo 1 · 二维城市路网
 
